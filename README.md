@@ -83,8 +83,8 @@ lists the 14 codes that actually return data.
 
 ## Tech stack
 
-Next.js 15 (App Router) · TypeScript · Tailwind CSS · Recharts · inline Lucide-style
-SVG icons · Vitest · Playwright.
+Next.js 15 (App Router) · TypeScript · Tailwind CSS · Recharts · Lucide icons · Vitest ·
+Playwright.
 
 Server routes proxy HKO (the Open Data API has no CORS headers) and cache
 responses for 5–15 minutes:
@@ -129,8 +129,8 @@ picker and the metre/feet toggle.
   astronomical predictions, not surge-adjusted water levels.
 - HKO publishes SRS/MRS per calendar year. If a year is not yet published the app
   falls back to its own solar calculation and labels it as such.
-- Icons are Lucide-style inline SVG (ISC licence, paths recreated in
-  `src/components/icons.tsx`) so the app ships no icon-font dependency.
+- Icons come from [Lucide](https://lucide.dev) (ISC licence) through `lucide-react`, wrapped
+  in `src/components/icons.tsx` so every glyph shares one stroke weight.
 
 ## Licence
 
