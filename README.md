@@ -13,7 +13,7 @@ tombolo (連島沙洲) safety reference for Sharp Island.
 - **Live:** https://tidesky-hk.vercel.app
 - **Source:** https://github.com/jackyson123/tidesky-hk
 
-![TideSky HK desktop](docs/screenshot-desktop.png)
+![TideSky HK desktop](docs/screenshot-desktop.jpg)
 
 ## Features / 功能
 
