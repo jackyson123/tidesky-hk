@@ -51,7 +51,8 @@ export default function Header({
               </span>
             </div>
             <p className="mt-1 truncate text-[11.5px] text-slate-400 sm:text-xs">
-              香港天象・潮汐實況通 · Astronomy, Golden Hour &amp; Tide Live
+              香港天象・潮汐實況通
+              <span className="hidden sm:inline"> · Astronomy, Golden Hour &amp; Tide Live</span>
             </p>
           </div>
         </div>
