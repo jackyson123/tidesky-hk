@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { DashboardData } from "@/lib/dashboard";
 import { addDaysIso, todayIsoHkt } from "@/lib/time";
 import Header from "./Header";
@@ -17,9 +17,12 @@ import { AlertIcon, RefreshIcon } from "./icons";
 export default function Dashboard({
   initial,
   initialError,
+  festivalCard,
 }: {
   initial: DashboardData | null;
   initialError: string | null;
+  /** Server-rendered lunar festival countdown card (Asia/Hong_Kong date). */
+  festivalCard: ReactNode;
 }) {
   const today = todayIsoHkt();
   const [data, setData] = useState<DashboardData | null>(initial);
@@ -132,11 +135,15 @@ export default function Dashboard({
                   <StargazingCard data={data} />
                 </div>
                 <TomboloCard data={data} />
+                {festivalCard}
                 <NineNight data={data} />
                 <SiteFooter data={data} />
               </>
             ) : (
-              <LoadingShell />
+              <>
+                <LoadingShell />
+                {festivalCard}
+              </>
             )}
           </main>
         </div>

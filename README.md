@@ -26,6 +26,7 @@ tombolo (連島沙洲) safety reference for Sharp Island.
 | Metres ⇄ feet toggle | 米 ⇄ 呎 切換 |
 | Harbour visibility from HKO's 10-minute mean visibility (LTMV) across Central, Chek Lap Kok, Sai Wan Ho and Waglan Island | 中環、赤鱲角、西灣河、橫瀾島的十分鐘平均能見度 |
 | Stargazing score from the 9-day forecast, current weather, visibility and moon phase, with a suggested moon-free window | 以九天預報、實時天氣、能見度及月相計算的觀星指數，附建議無月時段 |
+| Lunar festival countdown — next festival （送神、除夕、農曆新年、元宵、清明、端午、盂蘭、中秋、重陽、冬至） with its lunar date, Gregorian date and days remaining; dates embedded from HKO's Gregorian–Lunar conversion tables (verified 2026-12-28, covering to 2029-02-27) | 農曆節日倒數——下一個節日（送神、除夕、農曆新年、元宵、清明、端午、盂蘭、中秋、重陽、冬至）的農曆月日、公曆日期與距離日數；日期按香港天文台《公曆與農曆日期對照表》內置（2026-12-28 核實，覆蓋至 2029-02-27） |
 | 9-night stargazing outlook | 未來九晚觀星展望 |
 | Sharp Island tombolo reference: walkable / shallow / submerged windows across the day | 橋咀洲連島沙洲參考：全日可通行／淺水／淹沒時段 |
 | Responsive at 1440×900, 980×1400 (mobile Chrome desktop mode) and 390×844, zero horizontal overflow | 1440×900、980×1400（手機 Chrome 電腦版）及 390×844 三個視口，零橫向溢出 |
@@ -44,6 +45,18 @@ All figures come from the Hong Kong Observatory Open Data API
 | LTMV | `opendata.php?dataType=LTMV&lang=tc` | 10-minute mean visibility |
 | rhrread | `weather.php?dataType=rhrread&lang=tc` | Current temperature, humidity, weather icon |
 | fnd | `weather.php?dataType=fnd&lang=tc` | 9-day forecast, humidity, PSR |
+
+The lunar festival countdown does not call an API: its dates are embedded in
+`src/lib/festival-countdown.mjs` (reference copy `src/lib/festivals.json`),
+taken from HKO's Gregorian–Lunar calendar conversion tables
+([純文字版 T2026c / T2027c / T2028c / T2029c](https://www.hko.gov.hk/tc/gts/time/conversion1_text.htm),
+verified 2026-12-28, covering to 2029-02-27). Lunar festivals are converted by
+lunar month/day; 清明 and 冬至 use the solar-term dates in the tables; 送神 is
+臘月廿四 and 除夕 is the last day of 臘月 （廿九 or 三十）. Note 2028 has a leap
+fifth month （閏五月， from 2028-06-23), so 端午 is the regular 五月初五
+(2028-05-28). When the table runs out the card shows 「節日資料待更新」 instead
+of inventing dates. The 「拜神清單」 link is a placeholder pointing at
+https://jackyson.great-site.net/ until that app exists.
 
 ### Verified tide stations / 已驗證潮汐站
 
@@ -106,7 +119,7 @@ npm run build && npm run start
 ```bash
 npm run lint
 npx tsc --noEmit
-npm test             # Vitest — astronomy, tide parsing, tombolo, stargazing
+npm test             # Vitest — astronomy, tide parsing, tombolo, stargazing, lunar festivals
 npm run test:e2e     # Playwright — 1440×900, 980×1400, 390×844
 npm audit
 ```

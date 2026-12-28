@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { EyeIcon, FootprintsIcon, GridIcon, MoonIcon, StarIcon, WavesIcon } from "./icons";
+import { CalendarIcon, EyeIcon, FootprintsIcon, GridIcon, MoonIcon, StarIcon, WavesIcon } from "./icons";
 
 const SECTIONS = [
   { id: "overview", label: "總覽", en: "Overview", Icon: GridIcon },
@@ -9,6 +9,7 @@ const SECTIONS = [
   { id: "visibility", label: "能見度", en: "Visibility", Icon: EyeIcon },
   { id: "stargazing", label: "觀星", en: "Stars", Icon: StarIcon },
   { id: "tombolo", label: "沙洲", en: "Tombolo", Icon: FootprintsIcon },
+  { id: "festivals", label: "節日", en: "Festivals", Icon: CalendarIcon },
   { id: "outlook", label: "九晚", en: "9 Nights", Icon: MoonIcon },
 ];
 
