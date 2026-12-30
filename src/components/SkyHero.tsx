@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { DashboardData } from "@/lib/dashboard";
 import { addDaysIso, formatMinutes, hktInstant, weekdayTc } from "@/lib/time";
 import { CompassIcon, MoonGlyph, SunriseIcon, SunsetIcon } from "./icons";
+import GoldenHourCalendarButton from "./GoldenHourCalendarButton";
 
 const P0 = { x: 62, y: 252 };
 const P1 = { x: 500, y: -46 };
@@ -261,6 +262,22 @@ export default function SkyHero({ data }: { data: DashboardData }) {
                 <SunsetIcon size={17} />
               </span>
             </div>
+          </div>
+
+          <div className="mt-3 flex justify-center border-t border-white/5 pt-3 text-slate-200">
+            <GoldenHourCalendarButton
+              initialDate={data.date}
+              getWindows={async (dateISO) => {
+                const res = await fetch(`/api/dashboard?date=${dateISO}&station=${data.station.code}`);
+                if (!res.ok) throw new Error("dashboard fetch failed");
+                const d = await res.json();
+                const win = (w: [number, number]) => ({
+                  start: hktInstant(dateISO, w[0]).toISOString(),
+                  end: hktInstant(dateISO, w[1]).toISOString(),
+                });
+                return { morning: win(d.windows.morningGolden), evening: win(d.windows.eveningGolden) };
+              }}
+            />
           </div>
 
           <div className="mt-3 grid grid-cols-2 gap-1.5 border-t border-white/5 pt-3 text-[10.5px] text-slate-300 sm:grid-cols-4">

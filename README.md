@@ -26,6 +26,7 @@ tombolo (連島沙洲) safety reference for Sharp Island.
 | Metres ⇄ feet toggle | 米 ⇄ 呎 切換 |
 | Harbour visibility from HKO's 10-minute mean visibility (LTMV) across Central, Chek Lap Kok, Sai Wan Ho and Waglan Island | 中環、赤鱲角、西灣河、橫瀾島的十分鐘平均能見度 |
 | Stargazing score from the 9-day forecast, current weather, visibility and moon phase, with a suggested moon-free window | 以九天預報、實時天氣、能見度及月相計算的觀星指數，附建議無月時段 |
+| Golden-hour calendar export — pick a date and download an .ics with the morning (sunrise → +6°) and evening (+6° → sunset) golden windows in Asia/Hong_Kong time, each with a 15-minute reminder | 黃金時間加入日曆——揀日期下載 .ics，含早上（日出至 +6°）同黃昏（+6° 至日落）黃金時段，香港時間，各附 15 分鐘前提醒 |
 | Lunar festival countdown — next festival （送神、除夕、農曆新年、元宵、清明、端午、盂蘭、中秋、重陽、冬至） with its lunar date, Gregorian date and days remaining; dates embedded from HKO's Gregorian–Lunar conversion tables (verified 2026-12-28, covering to 2029-02-27) | 農曆節日倒數——下一個節日（送神、除夕、農曆新年、元宵、清明、端午、盂蘭、中秋、重陽、冬至）的農曆月日、公曆日期與距離日數；日期按香港天文台《公曆與農曆日期對照表》內置（2026-12-28 核實，覆蓋至 2029-02-27） |
 | 9-night stargazing outlook | 未來九晚觀星展望 |
 | Sharp Island tombolo reference: walkable / shallow / submerged windows across the day | 橋咀洲連島沙洲參考：全日可通行／淺水／淹沒時段 |
